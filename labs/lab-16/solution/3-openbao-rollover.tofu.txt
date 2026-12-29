@@ -1,0 +1,32 @@
+variable "state_passphrase" {
+  type      = string
+  sensitive = true
+}
+
+terraform {
+  encryption {
+    key_provider "pbkdf2" "lab" {
+      passphrase = var.state_passphrase
+    }
+    method "aes_gcm" "lab" {
+      keys = key_provider.pbkdf2.lab
+    }
+    # Address and token come from BAO_ADDR and BAO_TOKEN.
+    key_provider "openbao" "transit" {
+      key_name = "tofu-state"
+    }
+    method "aes_gcm" "transit" {
+      keys = key_provider.openbao.transit
+    }
+    state {
+      method = method.aes_gcm.transit
+      fallback {
+        method = method.aes_gcm.lab
+      }
+    }
+    plan {
+      method   = method.aes_gcm.transit
+      enforced = true
+    }
+  }
+}

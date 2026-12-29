@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#14212b">
+<title>HIL rack with power, serial, USB, and network paths</title>
+<rect x="270" y="14" width="430" height="412" rx="6" fill="#f5f7f8" stroke="#44596a" stroke-width="2"/>
+<g fill="#eaf1f6" stroke="#2b5d7d" stroke-width="1.4"><rect x="300" y="36" width="370" height="50"/><rect x="300" y="104" width="370" height="50"/><rect x="300" y="172" width="370" height="50"/></g>
+<g text-anchor="middle"><text x="485" y="67">Isolated switch, no route to CI</text><text x="485" y="135">HIL controller, TFTP and NFS</text><text x="485" y="203">Serial server and switched USB hub</text></g>
+<g fill="#ffffff" stroke="#2b5d7d" stroke-width="1.4"><rect x="300" y="250" width="110" height="70"/><rect x="430" y="250" width="110" height="70"/><rect x="560" y="250" width="110" height="70"/></g>
+<g text-anchor="middle" font-size="14"><text x="355" y="281">imx8mp-01</text><text x="355" y="301">arm64</text><text x="485" y="281">imx8mp-02</text><text x="485" y="301">arm64</text><text x="615" y="281">visionfive2-01</text><text x="615" y="301">riscv64</text></g>
+<rect x="300" y="354" width="370" height="50" fill="#fbf3d9" stroke="#8a5a12" stroke-width="1.4"/><text x="485" y="385" text-anchor="middle">Switched power, one port per board</text>
+<g stroke="#8a5a12" stroke-width="3"><path d="M355 354V322"/><path d="M485 354V322"/><path d="M615 354V322"/></g>
+<g stroke="#3f6b4a" stroke-width="2" stroke-dasharray="7 4"><path d="M355 250V224"/><path d="M485 250V224"/><path d="M615 250V224"/></g>
+<g stroke="#2b5d7d" stroke-width="2" fill="none"><path d="M300 61H285V285H300"/><path d="M670 61H685V285H670"/></g>
+<g><path d="M740 80h50" stroke="#2b5d7d" stroke-width="2"/><text x="802" y="85">Ethernet</text><path d="M740 120h50" stroke="#3f6b4a" stroke-width="2" stroke-dasharray="7 4"/><text x="802" y="125">Serial and USB</text><path d="M740 160h50" stroke="#8a5a12" stroke-width="3"/><text x="802" y="165">Power</text></g>
+<g><text x="20" y="60" font-weight="600">CI network</text><text x="20" y="84">Runner, builder,</text><text x="20" y="104">artifact registry</text><path d="M170 129H294" stroke="#44596a" stroke-width="2"/><text x="176" y="119" font-size="14">API only</text></g>
+<g><text x="740" y="230" font-weight="600">OpenTofu manages</text><text x="740" y="254">controller, networks,</text><text x="740" y="274">reservations</text><text x="740" y="320" font-weight="600">Controller manages</text><text x="740" y="344">power, flashing, console</text></g>
+</svg>

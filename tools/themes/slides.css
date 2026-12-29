@@ -1,0 +1,18 @@
+@page { size: 338.67mm 190.5mm; margin: 11mm 17mm 13mm;
+  @bottom-left { content: "Infrastructure as Code with OpenTofu"; font: 10pt "Noto Sans", sans-serif; color: #5a6e7d; }
+  @bottom-right { content: counter(page); font: 10.5pt "Noto Sans", sans-serif; color: #5a6e7d; } }
+@page plain { @bottom-left { content: none } @bottom-right { content: none } }
+html { font-size: 18pt; }
+section { break-before: page; }
+.cover { page: plain; padding-top: 42mm; break-before: auto; }
+.cover h1 { font-size: 42pt; margin: 3mm 0; } .cover .subtitle { font-size: 23pt; color: #5a6e7d; margin: 0; }
+.cover .label, .opener .label { color: #2b5d7d; font-weight: 600; margin: 0; } .cover .meta { margin-top: 20mm; font-size: 14pt; }
+.open { page: plain; padding-top: 48mm; }
+.opener h1 { font-size: 38pt; margin: 2mm 0 5mm; } .opener .goal { font-size: 22pt; width: 78%; } .opener .facts { color: #5a6e7d; font-size: 14pt; }
+.crumb { font-size: 10.5pt; color: #5a6e7d; }
+h2 { font-size: 27pt; margin: 0 0 4.5mm; } h3 { font-size: 19pt; margin: 4mm 0 1mm; }
+.code { font-size: 13.2pt; }
+figure img { max-width: 100%; max-height: 126mm; }
+.d1 { font-size: 15.5pt; } .d1 .code { font-size: 11.4pt; } .d1 figure img { max-height: 108mm; } .d1 h2 { font-size: 24pt; margin-bottom: 3mm; }
+.d2 { font-size: 13.5pt; } .d2 .code { font-size: 10pt; } .d2 figure img { max-height: 88mm; } .d2 h2 { font-size: 22pt; margin-bottom: 2mm; }
+.d3 { font-size: 11.5pt; } .d3 .code { font-size: 8.8pt; } .d3 figure img { max-height: 70mm; } .d3 h2 { font-size: 20pt; margin-bottom: 1mm; }

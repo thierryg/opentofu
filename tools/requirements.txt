@@ -1,0 +1,4 @@
+markdown-it-py>=3,<5
+Pygments>=2.18
+PyYAML>=6
+weasyprint>=63

@@ -1,0 +1,28 @@
+variable "state_passphrase" {
+  type      = string
+  sensitive = true
+}
+
+terraform {
+  encryption {
+    key_provider "pbkdf2" "lab" {
+      passphrase = var.state_passphrase
+    }
+    method "aes_gcm" "lab" {
+      keys = key_provider.pbkdf2.lab
+    }
+    # Needed once, to read the existing plaintext state.
+    method "unencrypted" "migration" {}
+
+    state {
+      method = method.aes_gcm.lab
+      fallback {
+        method = method.unencrypted.migration
+      }
+    }
+    plan {
+      method   = method.aes_gcm.lab
+      enforced = true
+    }
+  }
+}

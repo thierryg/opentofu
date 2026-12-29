@@ -1,0 +1,48 @@
+# GitLab equivalent. Manual approval lives in the protected "production"
+# environment, and OIDC replaces static cloud keys.
+stages: [check, plan, apply]
+
+default:
+  image:
+    name: registry.example.internal/tofu-ci@sha256:REPLACE_WITH_YOUR_IMAGE_DIGEST
+    entrypoint: [""]
+  tags: [tofu-isolated]
+
+variables:
+  COMMIT: $CI_COMMIT_SHA
+  POLICIES: /opt/policies
+
+check:
+  stage: check
+  script:
+    - tofu fmt -check -recursive infra
+    - conftest test --policy "$POLICIES" --namespace source --parser hcl2 infra/*.tofu
+    - tofu -chdir=infra init -backend=false -lockfile=readonly
+    - tofu -chdir=infra validate
+
+plan:
+  stage: plan
+  id_tokens:
+    BAO_ID_TOKEN: { aud: https://bao.example.internal }
+  script:
+    - mkdir -p out
+    - ci/plan.sh out
+    - ci/gate.sh out
+    - echo "APPROVED_SHA256=$(jq -r .sha256 out/manifest.json)" > plan.env
+  artifacts:
+    paths: [out/p.tfplan, out/manifest.json]
+    reports: { dotenv: plan.env }
+    expire_in: 1 day
+    access: developer
+
+apply:
+  stage: apply
+  tags: [tofu-production]
+  resource_group: production
+  environment: { name: production }
+  id_tokens:
+    BAO_ID_TOKEN: { aud: https://bao.example.internal }
+  script: [ci/apply.sh out]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual

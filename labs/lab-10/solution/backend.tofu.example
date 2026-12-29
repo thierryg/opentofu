@@ -1,0 +1,6 @@
+# The connection string comes from PG_CONN_STR, never from this file.
+terraform {
+  backend "pg" {
+    schema_name = "lab10"
+  }
+}

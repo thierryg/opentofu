@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Noto Sans, DejaVu Sans, sans-serif" fill="#14212b">
+<title>IaC test pyramid with run time and cost</title>
+<g stroke="#ffffff" stroke-width="3"><path d="M300 15L352 95H248Z" fill="#8a5a12"/><path d="M352 98L404 178H196L248 98Z" fill="#a9742a"/><path d="M404 181L456 261H144L196 181Z" fill="#3f7396"/><path d="M456 264L508 344H92L144 264Z" fill="#2b5d7d"/><path d="M508 347L552 415H48L92 347Z" fill="#1d425a"/></g>
+<g fill="#ffffff" font-size="17" text-anchor="middle" font-weight="600"><text x="300" y="80" font-size="14">E2E</text><text x="300" y="146">Apply tests</text><text x="300" y="228">Plan tests with mocks</text><text x="300" y="311">Lint and source policy</text><text x="300" y="388">fmt and validate</text></g>
+<g font-size="16"><text x="590" y="30" font-weight="600" fill="#5a6e7d">Run time</text><text x="720" y="30" font-weight="600" fill="#5a6e7d">Finds</text>
+<text x="590" y="70">10-60 min</text><text x="720" y="70">Broken assumptions between stacks</text>
+<text x="590" y="146">1-10 min</text><text x="720" y="146">API behavior, permissions, boot</text>
+<text x="590" y="228">Seconds</text><text x="720" y="228">Wrong logic, broken interface</text>
+<text x="590" y="311">Seconds</text><text x="720" y="311">Risky patterns, unsafe defaults</text>
+<text x="590" y="388">Seconds</text><text x="720" y="388">Syntax, types, references</text></g>
+<g stroke="#c9d4db"><path d="M585 98H990"/><path d="M585 180H990"/><path d="M585 263H990"/><path d="M585 346H990"/></g>
+</svg>

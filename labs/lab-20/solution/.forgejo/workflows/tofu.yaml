@@ -1,0 +1,69 @@
+# Forgejo Actions. The same file works on GitHub after moving it to
+# .github/workflows and pinning actions/* to that forge.
+# The "production" approval is enforced by branch protection: apply runs only
+# on main, and main accepts only reviewed merges.
+name: tofu
+on:
+  pull_request:
+    paths: ["infra/**", "ci/**"]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tofu-production      # One run at a time for this state.
+  cancel-in-progress: false   # Never cancel a running apply.
+
+env:
+  COMMIT: ${{ github.sha }}
+
+jobs:
+  check:
+    runs-on: tofu-isolated
+    steps:
+      - uses: actions/checkout@v4   # Pin to a commit digest in production.
+      - run: tofu fmt -check -recursive infra
+      - run: conftest test --policy /opt/policies --namespace source --parser hcl2 infra/*.tofu
+      - run: tofu -chdir=infra init -backend=false -lockfile=readonly
+      - run: tofu -chdir=infra validate
+
+  plan:
+    needs: check
+    runs-on: tofu-isolated
+    env:
+      TF_ENCRYPTION: ${{ secrets.TF_ENCRYPTION }}
+      POLICIES: /opt/policies
+    outputs:
+      sha256: ${{ steps.plan.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          mkdir -p out
+          ci/plan.sh out
+          ci/gate.sh out
+          echo "sha256=$(jq -r .sha256 out/manifest.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v3
+        with:
+          name: plan
+          path: |
+            out/p.tfplan
+            out/manifest.json
+          retention-days: 1
+
+  apply:
+    if: github.event_name == 'push'
+    needs: plan
+    runs-on: tofu-production
+    env:
+      TF_ENCRYPTION: ${{ secrets.TF_ENCRYPTION }}
+      APPROVED_SHA256: ${{ needs.plan.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v3
+        with:
+          name: plan
+          path: out
+      - run: ci/apply.sh out

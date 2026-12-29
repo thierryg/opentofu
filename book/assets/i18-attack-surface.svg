@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#14212b">
+<title>Attack surface of an IaC pipeline</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#44596a"/></marker></defs>
+<g fill="#eaf1f6" stroke="#2b5d7d" stroke-width="1.4"><rect x="20" y="170" width="140" height="70"/><rect x="215" y="170" width="140" height="70"/><rect x="410" y="170" width="150" height="70"/><rect x="615" y="170" width="150" height="70"/><rect x="830" y="170" width="150" height="70"/></g>
+<g text-anchor="middle" font-weight="600"><text x="90" y="211">Workstation</text><text x="285" y="211">Forge</text><text x="485" y="211">Plan runner</text><text x="690" y="211">Apply runner</text><text x="905" y="211">Production</text></g>
+<g stroke="#44596a" stroke-width="2" marker-end="url(#a)"><path d="M160 205H211"/><path d="M355 205H406"/><path d="M560 205H611"/><path d="M765 205H826"/></g>
+<g stroke="#8a2f1c" stroke-width="1.6" stroke-dasharray="6 4"><path d="M90 112V168"/><path d="M285 112V168"/><path d="M485 112V168"/><path d="M690 112V168"/><path d="M905 112V168"/></g>
+<g fill="#8a2f1c" text-anchor="middle" font-size="15"><text x="90" y="80">Local state copy</text><text x="90" y="100">Personal admin key</text><text x="285" y="80">Hijacked bot account</text><text x="285" y="100">Unreviewed CI change</text><text x="485" y="80">Data source runs code</text><text x="485" y="100">Malicious provider</text><text x="690" y="80">Swapped plan</text><text x="690" y="100">Reused runner</text><text x="905" y="80">State theft, replay</text><text x="905" y="100">Console change</text></g>
+<text x="20" y="40" font-weight="600" fill="#8a2f1c">Attacks</text>
+<g stroke="#2b5d7d" stroke-width="1.6"><path d="M90 242V298"/><path d="M285 242V298"/><path d="M485 242V298"/><path d="M690 242V298"/><path d="M905 242V298"/></g>
+<g text-anchor="middle" font-size="15"><text x="90" y="322">No production</text><text x="90" y="342">access by default</text><text x="285" y="322">Protected branches</text><text x="285" y="342">CODEOWNERS on CI</text><text x="485" y="322">Source policy first</text><text x="485" y="342">Read role, no egress</text><text x="690" y="322">Digest in approval</text><text x="690" y="342">Disposable runner</text><text x="905" y="322">Encryption, versions</text><text x="905" y="342">Drift detection</text></g>
+<text x="20" y="400" font-weight="600" fill="#2b5d7d">Controls</text>
+</svg>

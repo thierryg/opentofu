@@ -1,0 +1,39 @@
+# Local drafts and notes
+book/other/
+
+# Generated files
+build/
+work/
+provider-hil/dist/
+provider-hil/.cache/
+__pycache__/
+*.pyc
+.venv/
+
+# OpenTofu. Commit .terraform.lock.hcl in real projects; labs generate theirs.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+errored.tfstate
+override.tf
+override.tofu
+*_override.tf
+*_override.tofu
+*.auto.tfvars
+labs/**/.terraform.lock.hcl
+modules/**/.terraform.lock.hcl
+
+# Secrets
+.env
+*.pem
+*.key
+id_*
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

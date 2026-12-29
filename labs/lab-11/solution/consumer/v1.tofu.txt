@@ -1,0 +1,4 @@
+module "node" {
+  source = "oci://REGISTRY/modules/node?tag=1.0.0"
+  name   = "builder"
+}

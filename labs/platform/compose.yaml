@@ -1,0 +1,41 @@
+# Long-running services for interactive work. The verify scripts do not need
+# this file: they start their own throwaway containers on random ports.
+# Every port is bound to loopback. Credentials are for the lab only.
+name: otlab
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment: { POSTGRES_PASSWORD: lab-only }
+    ports: ["127.0.0.1:${LAB_PG_PORT:-15432}:5432"]
+    healthcheck: { test: [CMD, pg_isready, -U, postgres], interval: 3s, retries: 20 }
+
+  openbao:
+    image: ghcr.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908
+    command: [server, -dev, -dev-listen-address=0.0.0.0:8200]
+    environment: { BAO_DEV_ROOT_TOKEN_ID: lab-root, BAO_ADDR: "http://127.0.0.1:8200" }
+    ports: ["127.0.0.1:${LAB_BAO_PORT:-18200}:8200"]
+    healthcheck: { test: [CMD, bao, status], interval: 3s, retries: 20 }
+
+  hil-api:
+    build: ./hil-api
+    image: otlab/hil-api:local
+    environment: { HIL_TOKEN: lab-only-token, HIL_DELAY: "3" }
+    ports: ["127.0.0.1:${LAB_HIL_PORT:-18088}:8088"]
+
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:14@sha256:a39d4e644a7b0169a03a9d990a973f76f99425f98b3722174f4ae02a74c74105
+    environment:
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__actions__ENABLED: "true"
+    ports: ["127.0.0.1:${LAB_GIT_PORT:-13000}:3000"]
+    volumes: [forgejo:/data]
+    healthcheck: { test: [CMD, curl, -fsS, "http://127.0.0.1:3000/api/healthz"], interval: 5s, retries: 24 }
+
+volumes:
+  forgejo:
+
+networks:
+  default:
+    ipam: { config: [{ subnet: "${LAB_COMPOSE_SUBNET:-10.77.251.0/28}" }] }

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="DejaVu Sans Mono, monospace" font-size="15">
+<title>Annotated plan output</title>
+<rect x="1" y="1" width="640" height="468" rx="6" fill="#14212b"/>
+<g fill="#dfe7ec">
+<text x="22" y="36"># module.builder.libvirt_domain.this must be replaced</text>
+<text x="22" y="62"><tspan fill="#f0a08a">-/+</tspan> resource "libvirt_domain" "this" {</text>
+<text x="22" y="88"><tspan fill="#f2cf73">      ~</tspan> id     = 3 -&gt; (known after apply)</text>
+<text x="22" y="114"><tspan fill="#f2cf73">      ~</tspan> memory = 4096 -&gt; 8192</text>
+<text x="22" y="140"><tspan fill="#f2cf73">      ~</tspan> name   = "b1" -&gt; "b2" <tspan fill="#f0a08a"># forces replacement</tspan></text>
+<text x="22" y="166">        # (12 unchanged attributes hidden)</text>
+<text x="22" y="192">    }</text>
+<text x="22" y="236"># libvirt_volume.sstate_cache will be updated in-place</text>
+<text x="22" y="262"><tspan fill="#f2cf73">  ~</tspan> resource "libvirt_volume" "sstate_cache" {</text>
+<text x="22" y="288"><tspan fill="#f2cf73">      ~</tspan> capacity = 21474836480 -&gt; 42949672960</text>
+<text x="22" y="314">    }</text>
+<text x="22" y="358">Plan: 1 to add, 1 to change, 1 to destroy.</text>
+<text x="22" y="410">Changes to Outputs:</text>
+<text x="22" y="436"><tspan fill="#f2cf73">  ~</tspan> ssh_target = "deploy@10.77.0.10" -&gt; (known after apply)</text>
+</g>
+<g stroke="#8a5a12" stroke-width="1.6" fill="none">
+<path d="M641 57H690"/><path d="M641 135H690"/><path d="M641 283H690"/><path d="M641 353H690"/><path d="M641 431H690"/>
+</g>
+<g font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="15" fill="#14212b">
+<text x="700" y="52" font-weight="600">3. The dangerous action</text><text x="700" y="72">Destroy, then create again</text>
+<text x="700" y="130" font-weight="600">4. The cause</text><text x="700" y="150">This attribute forces the replacement</text>
+<text x="700" y="278" font-weight="600">5. Updates in place</text><text x="700" y="298">Can the provider really do this?</text>
+<text x="700" y="348" font-weight="600">1. Read this line first</text><text x="700" y="368">2. Then find each destroy</text>
+<text x="700" y="426" font-weight="600">6. Unknown values</text><text x="700" y="446">Dependents may change too</text>
+</g>
+</svg>

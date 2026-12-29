@@ -1,0 +1,11 @@
+version: 2
+ethernets:
+  lan:
+    match:
+      macaddress: ${jsonencode(mac)}
+    addresses: [${jsonencode(address)}]
+%{ if gateway != null ~}
+    routes:
+      - to: default
+        via: ${gateway}
+%{ endif ~}

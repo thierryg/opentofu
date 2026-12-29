@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#14212b">
+<title>Layers from hardware to application and the tool that owns each layer</title>
+<g fill="#eaf1f6" stroke="#2b5d7d" stroke-width="1.3">
+<rect x="20" y="20" width="560" height="54"/><rect x="20" y="82" width="560" height="54"/><rect x="20" y="144" width="560" height="54"/><rect x="20" y="206" width="560" height="54"/><rect x="20" y="268" width="560" height="54"/><rect x="20" y="330" width="560" height="54"/></g>
+<g><text x="40" y="53">Application and workloads</text><text x="40" y="115">Host configuration: packages, users, services</text><text x="40" y="177">Operating system image</text><text x="40" y="239">Virtual machines, networks, volumes, accounts</text><text x="40" y="301">Hypervisor or cloud API</text><text x="40" y="363">Hardware: servers, boards, power switches</text></g>
+<g fill="none" stroke="#44596a" stroke-width="1.6"><path d="M600 24h14v46h-14"/><path d="M600 86h14v46h-14"/><path d="M600 148h14v46h-14"/><path d="M600 210h14v46h-14"/><path d="M600 272h14v108h-14"/></g>
+<g><text x="632" y="53">GitOps, Helm, deployment pipeline</text><text x="632" y="115">Ansible, Puppet, Salt</text><text x="632" y="177">Packer, virt-builder, Yocto, Buildah</text><text x="632" y="239" font-weight="600" fill="#2b5d7d">OpenTofu</text><text x="632" y="322">Installed once, outside the course</text><text x="632" y="344" fill="#5a6e7d">HIL boards: leased through an API (M14, M24)</text></g>
+</svg>
